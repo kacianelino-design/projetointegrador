@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTech - Futuro Sustentável</title>
+    <style>
+        /* --- Cores Mais Intensas e Vibrantes (Estilo Moderno Eco-Tech) --- */
+        :root {
+            --bg-principal: #0b1311; /* Fundo escuro imersivo */
+            --card-bg: #142421; /* Verde bem escuro para os cards */
+            --verde-neon: #00FF87; /* Verde limão super vibrante para destaques */
+            --verde-tech: #00E5FF; /* Ciano/Azul elétrico para detalhes tecnológios */
+            --verde-texto: #e2f7f3; /* Texto claro de fácil leitura */
+            --branco: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-principal);
+            color: var(--verde-texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #07120e 0%, #142a24 100%);
+            color: var(--branco);
+            text-align: center;
+            padding: 3.5rem 1rem;
+            border-bottom: 3px solid var(--verde-neon);
+            box-shadow: 0 10px 30px rgba(0, 255, 135, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px var(--verde-neon);
+        }
+
+        header p {
+            color: var(--verde-neon);
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2.5rem;
+        }
+
+        /* --- Interação nas Abas Modernas --- */
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            background-color: transparent;
+            color: var(--verde-neon);
+            border: 2px solid var(--verde-neon);
+            padding: 12px 26px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 5px rgba(0, 255, 135, 0.2);
+        }
+
+        .tab-button:hover {
+            background-color: var(--verde-neon);
+            color: var(--bg-principal);
+            box-shadow: 0 0 20px var(--verde-neon);
+            transform: scale(1.05);
+        }
+
+        .tab-button.active {
+            background-color: var(--verde-neon);
+            color: var(--bg-principal);
+            box-shadow: 0 0 25px var(--verde-neon);
+        }
+
+        .tab-content {
+            display: none; 
+            animation: surgirElemento 0.6s ease-out forwards;
+        }
+
+        @keyframes surgirElemento {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Cards e Grid Interativos --- */
+        .info-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(0, 255, 135, 0.1);
+            border-left: 6px solid var(--verde-neon);
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--verde-neon);
+        }
+
+        h2 {
+            color: var(--branco);
+            text-shadow: 0 0 10px rgba(0, 255, 135, 0.3);
+        }
+
+        .dados-grid {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .dado-item {
+            flex: 1;
+            min-width: 200px;
+            background: linear-gradient(145deg, #182e2a, #101f1c);
+            color: var(--branco);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .dado-item:hover {
+            border-color: var(--verde-tech);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+            transform: scale(1.03);
+        }
+
+        /* Galeria com Efeito de Zoom e Brilho */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .galeria img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: all 0.4s ease;
+            filter: grayscale(20%);
+        }
+
+        .galeria img:hover {
+            filter: grayscale(0%);
+            transform: scale(1.06) rotate(1deg);
+            box-shadow: 0 0 25px var(--verde-neon);
+        }
+
+        /* --- Seção do Localizador --- */
+        .search-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            margin-top: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            border-left: 6px solid var(--verde-tech);
+        }
+
+        .search-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-group input {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 30px;
+            border: 2px solid var(--verde-tech);
+            background: var(--bg-principal);
+            color: var(--branco);
+            outline: none;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-group input:focus {
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+            border-color: var(--verde-neon);
+        }
+
+        .search-group button {
+            background: var(--verde-tech);
+            color: #000;
+            border: none;
+            padding: 0 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-group button:hover {
+            background: var(--verde-neon);
+            box-shadow: 0 0 20px var(--verde-neon);
+            transform: scale(1.05);
+        }
+
+        .resultado-item {
+            background: rgba(0, 229, 255, 0.05);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            padding: 1.2rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            animation: surgirElemento 0.4s ease-out forwards;
+        }
+
+        .resultado-item h4 {
+            margin: 0 0 5px 0;
+            color: var(--verde-neon);
+            font-size: 1.1rem;
+        }
+
+        .resultado-item p {
+            margin: 5px 0;
+            font-size: 0.95rem;
+        }
+
+        /* --- ATUALIZADO: ECOBOT EM FORMATO DE BOLINHA INTERATIVA --- */
+        
+        /* Apenas a bolinha visível no canto */
+        #pet-toggle {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 65px;
+            height: 65px;
+            background: #142421;
+            border: 2px solid var(--verde-tech);
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1001;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: flutuar 4s ease-in-out infinite; /* A bolinha flutua */
+        }
+
+        #pet-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px var(--verde-neon);
+            border-color: var(--verde-neon);
+        }
+
+        .robot-face {
+            font-size: 2.3rem;
+            user-select: none;
+        }
+
+        /* Caixa de Chat posicionada logo acima da bolinha (Escondida por padrão) */
+        #pet-container {
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            width: 320px;
+            background: #142421;
+            border: 2px solid var(--verde-tech);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 229, 255, 0.2);
+            overflow: hidden;
+            z-index: 1000;
+            display: none; /* Inicia escondido */
+            animation: surgirElemento 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes flutuar {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .pet-header {
+            background: linear-gradient(90deg, #102f2b, #194d46);
+            color: var(--branco);
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            border-bottom: 2px solid var(--verde-tech);
+        }
+
+        .pet-chat {
+            padding: 15px;
+            height: 160px;
+            overflow-y: auto;
+            background-color: #0b1311;
+        }
+
+        .mensagem {
+            margin-bottom: 12px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+        }
+
+        .msg-robo {
+            background-color: #182e2a;
+            color: var(--branco);
+            border-left: 4px solid var(--verde-tech);
+        }
+
+        .msg-usuario {
+            background-color: #2c423e;
+            color: var(--verde-neon);
+            text-align: right;
+            border-right: 4px solid var(--verde-neon);
+        }
+
+        .pet-input-area {
+            display: flex;
+            border-top: 1px solid rgba(0, 229, 255, 0.2);
+        }
+
+        .pet-input-area input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            outline: none;
+            background: #142421;
+            color: var(--branco);
+        }
+
+        .pet-input-area button {
+            background: var(--verde-tech);
+            color: #000;
+            border: none;
+            padding: 0 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .pet-input-area button:hover {
+            background: var(--verde-neon);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>♻️ EcoTech</h1>
+        <p>O futuro do planeta depende do que fazemos com o nosso lixo hoje.</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="tabs-container">
+            <button class="tab-button active" onclick="abrirAba(event, 'eletronico')">Lixo Eletrônico</button>
+            <button class="tab-button" onclick="abrirAba(event, 'papel')">Papel</button>
+            <button class="tab-button" onclick="abrirAba(event, 'plastico')">Plástico</button>
+            <button class="tab-button" onclick="abrirAba(event, 'vidro')">Vidro</button>
+            <button class="tab-button" onclick="abrirAba(event, 'metal')">Metal</button>
+        </div>
+
+        <div id="eletronico" class="tab-content" style="display: block;">
+            <section class="info-card">
+                <h2>O que é Lixo Eletrônico?</h2>
+                <p>O Lixo Eletrônico (ou e-lixo) abrange todos os aparelhos eletroeletrônicos, suas partes e acessórios que foram descartados. Isso inclui smartphones, computadores, televisores, geladeiras e até pilhas.</p>
+                <p>O descarte incorreto libera metais pesados (como chumbo, mercúrio e cádmio) no solo e na água, causando danos irreversíveis à natureza e à saúde humana.</p>
+                
+                <h3>Dados Alarmantes:</h3>
+                <div class="dados-grid">
+                    <div class="dado-item">
+                        🌍 62 milhões de toneladas<br>Geradas anualmente no mundo.
+                    </div>
+                    <div class="dado-item">
+                        🇧🇷 Brasil em 5º lugar<br>Maior gerador de e-lixo global.
+                    </div>
+                    <div class="dado-item">
+                        📉 Apenas 3% reciclado<br>É a taxa de reciclagem no Brasil.
+                    </div>
+                </div>
+            </section>
+
+            <h2>Galeria do Impacto - Eletrônicos</h2>
+            <section class="galeria">
+                <img src="https://images.unsplash.com/photo-1550085445-5dbd8091176b?w=500&q=80" alt="Placas de circuito descartadas">
+                <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=500&q=80" alt="Lixo em área verde">
+                <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?w=500&q=80" alt="Celulares antigos">
+            </section>
+        </div>
+
+        <div id="papel" class="tab-content">
+            <section class="info-card">
+                <h2>O Descarte de Papel 🟦</h2>
+                <p>A reciclagem de papel é uma das mais tradicionais. Inclui jornais, revistas, caixas de papelão, cadernos e embalagens. Importante: papéis sujos de gordura (como caixas de pizza engorduradas) ou papel higiênico não são recicláveis!</p>
+                <p>A lixeira correta para o papel na coleta seletiva é a **AZUL**.</p>
+                
+                <h3>Impacto Positivo:</h3>
+                <div class="dados-grid">
+                    <div class="dado-item">
+                        🌳 Salva Árvores<br>1 tonelada reciclada evita o corte de até 30 árvores.
+                    </div>
+                    <div class="dado-item">
+                        💧 Economia de Água<br>Reduz em 71% o consumo de água na produção.
+                    </div>
+                </div>
+            </section>
+
+            <h2>Galeria - Papel</h2>
+            <section class="galeria">
+                <img src="https://images.unsplash.com/photo-1605330368146-51e604fddf8f?w=500&q=80" alt="Jornais antigos">
+                <img src="https://images.unsplash.com/photo-1595278069441-2f29f8008800?w=500&q=80" alt="Caixas de papelão">
+                <img src="https://images.unsplash.com/photo-1516962215378-7fa2e137ae93?w=500&q=80" alt="Papel amassado">
+            </section>
+        </div>
+
+        <div id="plastico" class="tab-content">
+            <section class="info-card">
+                <h2>O Desafio do Plástico 🟥</h2>
+                <p>O plástico leva centenas de anos para se decompor. Garrafas PET, potes, sacolas e embalagens compõem a maior parte desse resíduo. Quando vai parar nos oceanos, se transforma em microplástico, afetando toda a vida marinha.</p>
+                <p>A lixeira correta para o plástico na coleta seletiva é a **VERMELHA**.</p>
+                
+                <h3>Dados Alarmantes:</h3>
+                <div class="dados-grid">
+                    <div class="dado-item">
+                        🐢 Oceanos em perigo<br>Milhões de toneladas de plástico vão para o mar por ano.
+                    </div>
+                    <div class="dado-item">
+                        ⏳ 400 Anos<br>Tempo médio de decomposição de uma garrafa PET.
+                    </div>
+                </div>
+            </section>
+
+            <h2>Galeria - Plástico</h2>
+            <section class="galeria">
+                <img src="https://images.unsplash.com/photo-1621451537084-482c73073e0f?w=500&q=80" alt="Garrafas de plástico">
+                <img src="https://images.unsplash.com/photo-1526951521990-620dc14c214b?w=500&q=80" alt="Plástico na praia">
+                <img src="https://images.unsplash.com/photo-1536882240095-0379873feb4e?w=500&q=80" alt="Copos descartáveis">
+            </section>
+        </div>
+
+        <div id="vidro" class="tab-content">
+            <section class="info-card">
+                <h2>A Reciclagem do Vidro 🟩</h2>
+                <p>O vidro é 100% reciclável! Ele pode ser derretido e feito de novo infinitas vezes sem perder a qualidade. Inclui garrafas, potes de conserva e copos (cuidado com cacos, devem ser embalados em jornal para não machucar os coletores).</p>
+                <p>A lixeira correta para o vidro na coleta seletiva é a **VERDE**.</p>
+                
+                <h3>Vantagens:</h3>
+                <div class="dados-grid">
+                    <div class="dado-item">
+                        ♻️ 100% Reciclável<br>1kg de caco de vidro gera 1kg de vidro novo.
+                    </div>
+                    <div class="dado-item">
+                        🔥 Economia de Energia<br>Derreter o caco gasta menos energia que fazer do zero.
+                    </div>
+                </div>
+            </section>
+
+            <h2>Galeria - Vidro</h2>
+            <section class="galeria">
+                <img src="https://images.unsplash.com/photo-1520024479538-8e6d2bc602bc?w=500&q=80" alt="Garrafas de vidro coloridas">
+                <img src="https://images.unsplash.com/photo-1582260662235-901e1dd7e0ca?w=500&q=80" alt="Potes de vidro">
+                <img src="https://images.unsplash.com/photo-1615570075591-20e8d0e7e174?w=500&q=80" alt="Vidro quebrado">
+            </section>
+        </div>
+
+        <div id="metal" class="tab-content">
+            <section class="info-card">
+                <h2>O Ciclo do Metal 🟨</h2>
+                <p>O metal é um dos materiais mais reciclados do mundo, especialmente as latas de alumínio e o aço. Reciclar metals evita a extração desenfreada de minérios da natureza, como a bauxita e o minério de ferro.</p>
+                <p>A lixeira correta para o metal na coleta seletiva é a **AMARELA**.</p>
+                
+                <h3>Você Sabia?</h3>
+                <div class="dados-grid">
+                    <div class="dado-item">
+                        🇧🇷 O Brasil é Campeão!<br>Reciclamos cerca de 100% das latas de alumínio do país.
+                    </div>
+                    <div class="dado-item">
+                        ⚡ Muita Economia<br>Reciclar alumínio economiza 95% de energia comparado a criar um novo.
+                    </div>
+                </div>
+            </section>
+
+            <h2>Galeria - Metal</h2>
+            <section class="galeria">
+                <img src="https://images.unsplash.com/photo-1540552718131-15f11ce499ed?w=500&q=80" alt="Latas de alumínio">
+                <img src="https://images.unsplash.com/photo-1597845610815-56606fbdf0b6?w=500&q=80" alt="Sucata de metal">
+                <img src="https://images.unsplash.com/photo-1595186259024-db0ce5bd76e5?w=500&q=80" alt="Latas amassadas para reciclagem">
+            </section>
+        </div>
+
+        <section class="search-card">
+            <h2>🔍 Localizador de Ecopontos (Simulado)</h2>
+            <p>Descubra onde entregar seus recicláveis de forma correta. Digite seu bairro ou região para simular uma busca!</p>
+            <div class="search-group">
+                <input type="text" id="inputLocal" placeholder="Digite seu bairro (Ex: Centro, Vila Nova, Zona Sul)..." onkeypress="handleSearchEnter(event)">
+                <button onclick="buscarEcopontos()">Buscar</button>
+            </div>
+            <div id="resultados-busca"></div>
+        </section>
+
+    </div>
+
+    /* --- ELEMENTOS DO ECOBOT REESTRUTURADOS --- */
+
+    <div id="pet-toggle" onclick="toggleChat()">
+        <span class="robot-face" id="bot-face">🤖</span>
+    </div>
+
+    <div id="pet-container">
+        <div class="pet-header">
+            🔋 Chat com o EcoBot
+        </div>
+        <div class="pet-chat" id="chat-box">
+            <div class="mensagem msg-robo">
+                Bip bop! 🔋 Eu sou o EcoBot. Pergunte sobre lixo eletrônico, papel, plástico, vidro ou metal!
+            </div>
+        </div>
+        <div class="pet-input-area">
+            <input type="text" id="userInput" placeholder="Pergunte algo..." onkeypress="handleEnter(event)">
+            <button onclick="enviarMensagem()">Enviar</button>
+        </div>
+    </div>
+
+    <script>
+        // Animação Extra: Olhos piscando direto na bolinha
+        const botFace = document.getElementById('bot-face');
+        setInterval(() => {
+            // Só pisca se ele estiver com a expressão normal de robô
+            if(botFace.innerText === "🤖") {
+                botFace.innerText = "👀"; 
+                setTimeout(() => {
+                    if(botFace.innerText === "👀") botFace.innerText = "🤖"; 
+                }, 300);
+            }
+        }, 4000); 
+
+        // NOVO: Função para Abrir e Fechar a Janela do EcoBot
+        function toggleChat() {
+            const chatBoxContainer = document.getElementById("pet-container");
+            
+            if (chatBoxContainer.style.display === "none" || chatBoxContainer.style.display === "") {
+                chatBoxContainer.style.display = "block";
+                botFace.innerText = "😎"; // Cara de feliz ao abrir
+                setTimeout(() => botFace.innerText = "🤖", 700);
+            } else {
+                chatBoxContainer.style.display = "none";
+            }
+        }
+
+        // Função para trocar as abas
+        function abrirAba(evento, nomeAba) {
+            let i, tabcontent, tabbuttons;
+
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+
+            tabbuttons = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tabbuttons.length; i++) {
+                tabbuttons[i].className = tabbuttons[i].className.replace(" active", "");
+            }
+
+            document.getElementById(nomeAba).style.display = "block";
+            evento.currentTarget.className += " active";
+            
+            botFace.innerText = "😎";
+            setTimeout(() => botFace.innerText = "🤖", 600);
+        }
+
+        // Lógica do Localizador de Ecopontos
+        function handleSearchEnter(event) {
+            if (event.key === "Enter") {
+                buscarEcopontos();
+            }
+        }
+
+        function buscarEcopontos() {
+            const local = document.getElementById("inputLocal").value.trim().toLowerCase();
+            const resultadosDiv = document.getElementById("resultados-busca");
+            resultadosDiv.innerHTML = ""; 
+
+            if (local === "") {
+                resultadosDiv.innerHTML = "<p style='color: #ff5555; font-weight: bold;'>Por favor, digite um bairro ou região para buscar!</p>";
+                return;
+            }
+
+            const ecopontos = {
+                "centro": [
+                    { nome: "Ecoponto Central Tech", endereco: "Av. Principal, 1000 - Centro", tipos: "Eletrônicos, Metal e Vidro" },
+                    { nome: "Cooperativa Recicla Já", endereco: "Rua da Paz, 45 - Centro", tipos: "Papel e Plástico" }
+                ],
+                "vila nova": [
+                    { nome: "Posto Verde Vida", endereco: "Rua das Flores, 220 - Vila Nova", tipos: "Todos os tipos de recicláveis (Papel, Plástico, Vidro, Metal)" }
+                ],
+                "zona sul": [
+                    { nome: "EcoEstação Sul", endereco: "Av. Interlagos, 1500 - Zona Sul", tipos: "Lixo Eletrônico, Pilhas e Baterias" }
+                ]
+            };
+
+            let encontrado = false;
+            botFace.innerText = "🔎"; 
+
+            for (let chave in ecopontos) {
+                if (local.includes(chave) || chave.includes(local)) {
+                    ecopontos[chave].forEach(ponto => {
+                        resultadosDiv.innerHTML += `
+                            <div class="resultado-item">
+                                <h4>📍 ${ponto.nome}</h4>
+                                <p><strong>Endereço:</strong> ${ponto.endereco}</p>
+                                <p><strong>Materiais aceitos:</strong> <span style="color: var(--verde-neon); font-weight: bold;">${ponto.tipos}</span></p>
+                            </div>
+                        `;
+                    });
+                    encontrado = true;
+                }
+            }
+
+            if (!encontrado) {
+                resultadosDiv.innerHTML = `
+                    <div class="resultado-item" style="border-color: #ff5555; background: rgba(255,85,85,0.05);">
+                        <h4>🤖 EcoBot Informa:</h4>
+                        <p>Bairro não cadastrado na nossa simulação local! Tente testar com: <strong>Centro</strong>, <strong>Vila Nova</strong> ou <strong>Zona Sul</strong>.</p>
+                        <p style="font-size: 0.85rem; color: var(--verde-tech);">Dica real: Na sua cidade, você sempre pode conferir os ecopontos oficiais no site da Prefeitura ou levar pilhas e lâmpadas a supermercados locais!</p>
+                    </div>
+                `;
+            }
+
+            setTimeout(() => botFace.innerText = "🤖", 1000);
+        }
+
+        // Lógica do Chat do EcoBot
+        function enviarMensagem() {
+            const inputElement = document.getElementById("userInput");
+            const chatBox = document.getElementById("chat-box");
+            let textoUsuario = inputElement.value.trim().toLowerCase();
+
+            if (textoUsuario === "") return;
+
+            chatBox.innerHTML += `<div class="mensagem msg-usuario">${inputElement.value}</div>`;
+            inputElement.value = "";
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            botFace.innerText = "🤔"; // Faz cara de pensando na bolinha!
+
+            setTimeout(() => {
+                let resposta = gerarResposta(textoUsuario);
+                chatBox.innerHTML += `<div class="mensagem msg-robo">${resposta}</div>`;
+                chatBox.scrollTop = chatBox.scrollHeight;
+                botFace.innerText = "🤖"; 
+            }, 700);
+        }
+
+        function handleEnter(event) {
+            if (event.key === "Enter") {
+                enviarMensagem();
+            }
+        }
+
+        function gerarResposta(pergunta) {
+            if (pergunta.includes("o que é") && (pergunta.includes("eletrônico") || pergunta.includes("eletronico"))) {
+                return "Bip! Lixo eletrônico é tudo que vai na tomada ou usa pilha/bateria e não funciona mais. Celulares velhos, cabos e computadores são exemplos!";
+            } 
+            else if (pergunta.includes("onde") || pergunta.includes("descartar") || pergunta.includes("descarte") || pergunta.includes("lixeira")) {
+                return "Eletrônico vai no ecoponto. Papel na AZUL, plástico na VERMELHA, vidro na VERDE e metal na AMARELA! Use o nosso localizador de ecopontos ali em cima para testar! ♻️";
+            } 
+            else if (pergunta.includes("reciclar") || pergunta.includes("reciclagem")) {
+                return "A reciclagem salva o planeta! Vidro e metal são 100% recicláveis, o papel poupa árvores e do eletrônico tiramos ouro e prata. 🌍";
+            } 
+            else if (pergunta.includes("pilha") || pergunta.includes("bateria")) {
+                return "Pilhas e baterias são extremamente tóxicas! Guarde-as em um pote seco e leve a coletores específicos em farmácias ou supermercados.";
+            }
+            else if (pergunta.includes("papel") || pergunta.includes("papelão")) {
+                return "Papel vai na lixeira AZUL! 🟦 Mas lembre-se: papel sujo de comida ou engordurado não pode ser reciclado, ok?";
+            }
+            else if (pergunta.includes("plástico") || pergunta.includes("plastico") || pergunta.includes("pet")) {
+                return "Plástico vai na lixeira VERMELHA! 🟥 Uma garrafa PET demora uns 400 anos para sumir na natureza. Recicle sempre!";
+            }
+            else if (pergunta.includes("vidro") || pergunta.includes("garrafa")) {
+                return "Vidro vai na lixeira VERDE! 🟩 Ele é incrível porque pode ser derretido e feito de novo sem perder nenhuma qualidade. Cuidado com os cacos!";
+            }
+            else if (pergunta.includes("metal") || pergunta.includes("lata") || pergunta.includes("alumínio") || pergunta.includes("aluminio")) {
+                return "Metal vai na lixeira AMARELA! 🟨 Sabia que o Brasil é quase nota 1000 na reciclagem de latinhas? Reciclar metal economiza muita energia!";
+            }
+            else {
+                return "Bip bop... Não entendi direito. 🤖 Tente perguntar sobre 'papel', 'plástico', 'vidro', 'metal' ou 'lixo eletrônico'.";
+            }
+        }
+    </script>
+</body>
+</html>
